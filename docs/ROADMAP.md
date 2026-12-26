@@ -16,8 +16,10 @@ no development milestones. That pause is the only planned gap.
 - [ ] Push to GitHub (public), add topics/description
 - [ ] First synthetic-case generator sketch
 
-## Phase 1 — Coding retrieval / RAG (2026-12-29 → 2027-01-18, ~54 h)
+## Phase 1 — Coding retrieval / RAG (2026-12-26 → 2027-01-18, ~63 h)
 Goal: case text in → top-k reaction-term suggestions out, with citations.
+- Day 1 (2026-12-26 evening): BM25 principles, multi-drug FAERS sample,
+  failure-case analysis of the lexical baseline.
 - Week 1: FAERS sample at scale (several drugs), reaction-term vocabulary,
   BM25 baseline measured; embedding model selection (local vs API).
 - Week 2: vector index (Chroma or pgvector), hybrid search (BM25 + vector),
