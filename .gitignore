@@ -1,0 +1,15 @@
+# Data downloads and generated vocabularies are never committed.
+# Reaction terms come from public FAERS records at runtime; the MedDRA
+# dictionary itself is licensed (MSSO) and must not be redistributed.
+data/raw/
+data/processed/
+*.jsonl
+!evals/*.jsonl
+
+__pycache__/
+*.pyc
+.venv/
+.env
+node_modules/
+dist/
+.DS_Store
