@@ -16,6 +16,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from pv_ai.retrieval.normalize import normalize_tokens
+
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
@@ -26,11 +28,13 @@ def tokenize(text: str) -> list[str]:
 class BM25Index:
     """Minimal BM25 over short documents (reaction terms)."""
 
-    def __init__(self, documents: list[str], k1: float = 1.5, b: float = 0.75):
+    def __init__(self, documents: list[str], k1: float = 1.5, b: float = 0.75,
+                 normalize: bool = False):
         self.documents = documents
         self.k1 = k1
         self.b = b
-        self.doc_tokens = [tokenize(d) for d in documents]
+        self.normalize = normalize
+        self.doc_tokens = [self._tokens(d) for d in documents]
         self.doc_len = [len(t) for t in self.doc_tokens]
         self.avg_len = sum(self.doc_len) / max(len(self.doc_len), 1)
         self.term_freqs = [Counter(t) for t in self.doc_tokens]
@@ -43,8 +47,12 @@ class BM25Index:
             for term, count in df.items()
         }
 
+    def _tokens(self, text: str) -> list[str]:
+        tokens = tokenize(text)
+        return normalize_tokens(tokens) if self.normalize else tokens
+
     def search(self, query: str, top_k: int = 10) -> list[tuple[str, float]]:
-        query_terms = tokenize(query)
+        query_terms = self._tokens(query)
         scores: list[tuple[str, float]] = []
         for idx, freqs in enumerate(self.term_freqs):
             score = 0.0
